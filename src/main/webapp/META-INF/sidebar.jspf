@@ -1,0 +1,54 @@
+<%-- sidebar.jspf  —  <%@ include file="sidebar.jspf" %>  (adjust path if in subfolder) --%>
+<%@ page pageEncoding="UTF-8" contentType="text/html;charset=UTF-8" %>
+<%
+  String _role = (String) session.getAttribute("role");
+  String _full = (String) session.getAttribute("fullname");
+  if (_full == null) _full = "ผู้ใช้";
+  String _uri  = request.getRequestURI();
+  String _ava  = "student".equals(_role) ? "🎓" : "teacher".equals(_role) ? "👨‍🏫" : "⚙️";
+  String _roleLabel = "student".equals(_role) ? "STUDENT" : "teacher".equals(_role) ? "TEACHER" : "ADMIN";
+%>
+<aside class="sidebar">
+  <div class="sb-brand">
+    <div class="sb-logo">📚</div>
+    <div class="sb-title">e<span>Learning</span></div>
+  </div>
+  <div class="sb-profile">
+    <div class="sb-ava"><%= _ava %></div>
+    <div>
+      <div class="sb-name"><%= _full %></div>
+      <div class="sb-role"><%= _roleLabel %></div>
+    </div>
+  </div>
+  <nav class="sb-nav">
+    <% if ("student".equals(_role)) { %>
+    <div class="sb-group">เมนูนักเรียน</div>
+    <a class="sb-a <%= _uri.contains("dashboard") ? "on":"" %>"   href="<%= request.getContextPath() %>/dashboard.jsp">  <span class="sb-ic">🏠</span> หน้าหลัก</a>
+    <a class="sb-a <%= _uri.contains("all-courses") ? "on":"" %>" href="<%= request.getContextPath() %>/all-courses.jsp"><span class="sb-ic">🔍</span> ค้นหาวิชา</a>
+    <a class="sb-a <%= _uri.contains("my-courses") ? "on":"" %>"  href="<%= request.getContextPath() %>/my-courses.jsp"> <span class="sb-ic">📖</span> วิชาของฉัน</a>
+    <a class="sb-a <%= _uri.contains("my-results") ? "on":"" %>"  href="<%= request.getContextPath() %>/my-results.jsp"> <span class="sb-ic">📊</span> ผลคะแนน & ความคืบหน้า</a>
+
+    <% } else if ("teacher".equals(_role)) { %>
+    <div class="sb-group">จัดการวิชา</div>
+    <a class="sb-a <%= _uri.contains("dashboard") ? "on":"" %>"   href="<%= request.getContextPath() %>/dashboard.jsp">         <span class="sb-ic">🏠</span> หน้าหลัก</a>
+    <a class="sb-a <%= _uri.contains("t-courses") ? "on":"" %>"   href="<%= request.getContextPath() %>/teacher/t-courses.jsp"> <span class="sb-ic">📚</span> วิชาของฉัน</a>
+    <a class="sb-a <%= _uri.contains("t-lessons") ? "on":"" %>"   href="<%= request.getContextPath() %>/teacher/t-lessons.jsp"> <span class="sb-ic">📝</span> จัดการบทเรียน</a>
+    <a class="sb-a <%= _uri.contains("t-quiz") ? "on":"" %>"      href="<%= request.getContextPath() %>/teacher/t-quiz.jsp">    <span class="sb-ic">❓</span> จัดการแบบทดสอบ</a>
+    <a class="sb-a <%= _uri.contains("t-results") ? "on":"" %>"   href="<%= request.getContextPath() %>/teacher/t-results.jsp"><span class="sb-ic">📊</span> ผลคะแนนนักเรียน</a>
+
+    <% } else { %>
+    <div class="sb-group">แอดมิน</div>
+    <a class="sb-a <%= _uri.contains("dashboard") ? "on":"" %>"      href="<%= request.getContextPath() %>/dashboard.jsp">           <span class="sb-ic">🏠</span> Dashboard</a>
+    <a class="sb-a <%= _uri.contains("a-users") ? "on":"" %>"         href="<%= request.getContextPath() %>/admin/a-users.jsp">       <span class="sb-ic">👥</span> จัดการผู้ใช้</a>
+    <a class="sb-a <%= _uri.contains("a-courses") ? "on":"" %>"       href="<%= request.getContextPath() %>/admin/a-courses.jsp">     <span class="sb-ic">📚</span> จัดการวิชา</a>
+    <a class="sb-a <%= _uri.contains("a-enrollments") ? "on":"" %>"   href="<%= request.getContextPath() %>/admin/a-enrollments.jsp"><span class="sb-ic">📋</span> การลงทะเบียน</a>
+    <a class="sb-a <%= _uri.contains("a-results") ? "on":"" %>"       href="<%= request.getContextPath() %>/admin/a-results.jsp">     <span class="sb-ic">📊</span> ผลคะแนนทั้งหมด</a>
+    <% } %>
+  </nav>
+  <div class="sb-foot">
+    <a href="<%= request.getContextPath() %>/index.jsp" class="sb-out" style="display:flex;align-items:center;justify-content:center;gap:6px;text-decoration:none;margin-bottom:8px">🏠 หน้าแรก</a>
+    <form method="POST" action="<%= request.getContextPath() %>/logout.jsp">
+      <button type="submit" class="sb-out">🚪 ออกจากระบบ</button>
+    </form>
+  </div>
+</aside>
